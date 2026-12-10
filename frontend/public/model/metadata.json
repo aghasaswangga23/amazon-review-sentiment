@@ -1,0 +1,670 @@
+{
+  "trained_at": "2026-12-10T09:38:37+00:00",
+  "source": "ml/train.py",
+  "random_state": 42,
+  "dataset": {
+    "name": "Amazon Fine Food Reviews",
+    "file": "Reviews.csv",
+    "origin": "Stanford SNAP (McAuley & Leskovec, WWW 2013), mirrored on Kaggle"
+  },
+  "task": "multiclass",
+  "label_names": {
+    "0": "Negative",
+    "1": "Neutral",
+    "2": "Positive"
+  },
+  "label_rule": {
+    "Negative": "1-2 stars",
+    "Neutral": "3 stars",
+    "Positive": "4-5 stars"
+  },
+  "dataset_summary": {
+    "original_rows": 568454,
+    "duplicate_text_rows_removed": 175320,
+    "duplicate_text_groups_with_conflicting_scores": 117,
+    "rows_after_preprocessing": 393134,
+    "sampled": false,
+    "score_counts_after_dedup": {
+      "1": 36206,
+      "2": 20775,
+      "3": 29724,
+      "4": 55973,
+      "5": 250456
+    },
+    "label_counts": {
+      "0": 56981,
+      "1": 29724,
+      "2": 306429
+    },
+    "label_percent": {
+      "0": 14.49,
+      "1": 7.56,
+      "2": 77.95
+    },
+    "text_length_words": {
+      "median": 56,
+      "p95": 213
+    }
+  },
+  "split": {
+    "test_size": 0.2,
+    "validation_size_within_train": 0.2,
+    "stratified": true,
+    "train_rows": 251605,
+    "validation_rows": 62902,
+    "train_rows_for_final_model": 314507,
+    "test_rows": 78627
+  },
+  "preprocessing": {
+    "html_unescape": "Decode entities such as &quot; and &amp;",
+    "strip_tags": "Replace HTML tags (mostly <br />) with spaces",
+    "drop_br_tokens": "Remove leftover standalone 'br' tokens",
+    "collapse_whitespace": "Normalise runs of whitespace",
+    "deduplicate": "Drop repeated review texts (same text posted on several listings)"
+  },
+  "vectorizer": {
+    "type": "TfidfVectorizer",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 20000,
+    "min_df": 5,
+    "max_df": 0.95,
+    "sublinear_tf": true,
+    "stop_words": "scikit-learn English list minus negations",
+    "kept_negations": [
+      "cannot",
+      "neither",
+      "never",
+      "no",
+      "nobody",
+      "none",
+      "nor",
+      "not",
+      "nothing",
+      "nowhere"
+    ],
+    "vocabulary_size": 20000
+  },
+  "models": {
+    "majority_class": {
+      "role": "baseline",
+      "deployable": false,
+      "description": "Always predicts the most common class (Positive).",
+      "validation": {
+        "accuracy": 0.7795,
+        "balanced_accuracy": 0.3333,
+        "macro_f1": 0.292,
+        "weighted_f1": 0.6828,
+        "per_class_f1": {
+          "Negative": 0.0,
+          "Neutral": 0.0,
+          "Positive": 0.8761
+        }
+      },
+      "test": {
+        "accuracy": 0.7795,
+        "balanced_accuracy": 0.3333,
+        "macro_f1": 0.292,
+        "weighted_f1": 0.6828,
+        "per_class_f1": {
+          "Negative": 0.0,
+          "Neutral": 0.0,
+          "Positive": 0.8761
+        }
+      }
+    },
+    "multinomial_nb": {
+      "role": "baseline",
+      "deployable": false,
+      "description": "Classic text-classification baseline.",
+      "validation": {
+        "accuracy": 0.8444,
+        "balanced_accuracy": 0.5102,
+        "macro_f1": 0.5408,
+        "weighted_f1": 0.8083,
+        "roc_auc_ovr_macro": 0.9018,
+        "pr_auc_macro": 0.6746,
+        "per_class_f1": {
+          "Negative": 0.6042,
+          "Neutral": 0.1035,
+          "Positive": 0.9146
+        }
+      },
+      "test": {
+        "accuracy": 0.8424,
+        "balanced_accuracy": 0.5082,
+        "macro_f1": 0.5383,
+        "weighted_f1": 0.8065,
+        "roc_auc_ovr_macro": 0.9016,
+        "pr_auc_macro": 0.6709,
+        "per_class_f1": {
+          "Negative": 0.5945,
+          "Neutral": 0.1067,
+          "Positive": 0.9138
+        }
+      }
+    },
+    "logreg": {
+      "role": "baseline",
+      "deployable": true,
+      "description": "Plain logistic regression, no class weighting.",
+      "validation": {
+        "accuracy": 0.871,
+        "balanced_accuracy": 0.6315,
+        "macro_f1": 0.6521,
+        "weighted_f1": 0.8581,
+        "roc_auc_ovr_macro": 0.9148,
+        "pr_auc_macro": 0.7061,
+        "per_class_f1": {
+          "Negative": 0.7284,
+          "Neutral": 0.2906,
+          "Positive": 0.9372
+        }
+      },
+      "test": {
+        "accuracy": 0.871,
+        "balanced_accuracy": 0.6306,
+        "macro_f1": 0.653,
+        "weighted_f1": 0.8579,
+        "roc_auc_ovr_macro": 0.9171,
+        "pr_auc_macro": 0.7093,
+        "per_class_f1": {
+          "Negative": 0.7255,
+          "Neutral": 0.2965,
+          "Positive": 0.9369
+        }
+      }
+    },
+    "logreg_balanced": {
+      "role": "candidate",
+      "deployable": true,
+      "description": "Logistic regression with balanced class weights.",
+      "validation": {
+        "accuracy": 0.8016,
+        "balanced_accuracy": 0.6955,
+        "macro_f1": 0.6411,
+        "weighted_f1": 0.8246,
+        "roc_auc_ovr_macro": 0.8975,
+        "pr_auc_macro": 0.675,
+        "per_class_f1": {
+          "Negative": 0.6832,
+          "Neutral": 0.3426,
+          "Positive": 0.8976
+        }
+      },
+      "test": {
+        "accuracy": 0.7993,
+        "balanced_accuracy": 0.6992,
+        "macro_f1": 0.6416,
+        "weighted_f1": 0.8238,
+        "roc_auc_ovr_macro": 0.8981,
+        "pr_auc_macro": 0.6736,
+        "per_class_f1": {
+          "Negative": 0.6837,
+          "Neutral": 0.3449,
+          "Positive": 0.8963
+        }
+      }
+    },
+    "sgd_log_loss_balanced": {
+      "role": "candidate",
+      "deployable": true,
+      "description": "SGD-trained logistic model with balanced class weights.",
+      "validation": {
+        "accuracy": 0.8582,
+        "balanced_accuracy": 0.6824,
+        "macro_f1": 0.6756,
+        "weighted_f1": 0.8598,
+        "roc_auc_ovr_macro": 0.9106,
+        "pr_auc_macro": 0.7002,
+        "per_class_f1": {
+          "Negative": 0.7273,
+          "Neutral": 0.3673,
+          "Positive": 0.9322
+        }
+      },
+      "test": {
+        "accuracy": 0.8578,
+        "balanced_accuracy": 0.686,
+        "macro_f1": 0.677,
+        "weighted_f1": 0.8602,
+        "roc_auc_ovr_macro": 0.9132,
+        "pr_auc_macro": 0.7002,
+        "per_class_f1": {
+          "Negative": 0.7229,
+          "Neutral": 0.3752,
+          "Positive": 0.9328
+        }
+      }
+    },
+    "linear_svc_balanced": {
+      "role": "candidate",
+      "deployable": false,
+      "description": "Linear SVM; strong but gives no probabilities, so not deployed.",
+      "validation": {
+        "accuracy": 0.8542,
+        "balanced_accuracy": 0.6796,
+        "macro_f1": 0.6702,
+        "weighted_f1": 0.8569,
+        "roc_auc_ovr_macro": 0.9036,
+        "pr_auc_macro": 0.6883,
+        "per_class_f1": {
+          "Negative": 0.7209,
+          "Neutral": 0.3593,
+          "Positive": 0.9304
+        }
+      },
+      "test": {
+        "accuracy": 0.8532,
+        "balanced_accuracy": 0.6816,
+        "macro_f1": 0.6702,
+        "weighted_f1": 0.8567,
+        "roc_auc_ovr_macro": 0.906,
+        "pr_auc_macro": 0.6888,
+        "per_class_f1": {
+          "Negative": 0.7155,
+          "Neutral": 0.3645,
+          "Positive": 0.9306
+        }
+      }
+    }
+  },
+  "selection_rule": "Highest validation macro F1 among deployable (probabilistic linear) models",
+  "selected_model": "sgd_log_loss_balanced",
+  "test_metrics": {
+    "accuracy": 0.8578350948147583,
+    "balanced_accuracy": 0.6859688884892244,
+    "macro_f1": 0.6769649889846759,
+    "weighted_f1": 0.8601870140621444,
+    "confusion_matrix": [
+      [
+        8505,
+        1437,
+        1454
+      ],
+      [
+        1574,
+        2303,
+        2068
+      ],
+      [
+        2054,
+        2591,
+        56641
+      ]
+    ],
+    "classification_report": {
+      "Negative": {
+        "precision": 0.7009807961757191,
+        "recall": 0.7463144963144963,
+        "f1-score": 0.7229376514088997,
+        "support": 11396.0
+      },
+      "Neutral": {
+        "precision": 0.36376559785184015,
+        "recall": 0.38738435660218673,
+        "f1-score": 0.3752036493971978,
+        "support": 5945.0
+      },
+      "Positive": {
+        "precision": 0.9414590362847597,
+        "recall": 0.9242078125509905,
+        "f1-score": 0.9327536661479304,
+        "support": 61286.0
+      },
+      "accuracy": 0.8578350948147583,
+      "macro avg": {
+        "precision": 0.6687351434374396,
+        "recall": 0.6859688884892244,
+        "f1-score": 0.6769649889846759,
+        "support": 78627.0
+      },
+      "weighted avg": {
+        "precision": 0.8629252309028129,
+        "recall": 0.8578350948147583,
+        "f1-score": 0.8601870140621444,
+        "support": 78627.0
+      }
+    },
+    "roc_auc_ovr_macro": 0.9131839210160885,
+    "pr_auc_macro": 0.7001695879922569
+  },
+  "stop_word_ablation": {
+    "model": "sgd_log_loss_balanced",
+    "metric_set": "validation",
+    "keep_negations": {
+      "accuracy": 0.8582,
+      "balanced_accuracy": 0.6824,
+      "macro_f1": 0.6756,
+      "weighted_f1": 0.8598,
+      "roc_auc_ovr_macro": 0.9106,
+      "pr_auc_macro": 0.7002,
+      "per_class_f1": {
+        "Negative": 0.7273,
+        "Neutral": 0.3673,
+        "Positive": 0.9322
+      }
+    },
+    "full_sklearn_stop_words": {
+      "accuracy": 0.8487,
+      "balanced_accuracy": 0.669,
+      "macro_f1": 0.661,
+      "weighted_f1": 0.8508,
+      "roc_auc_ovr_macro": 0.9011,
+      "pr_auc_macro": 0.6842,
+      "per_class_f1": {
+        "Negative": 0.7077,
+        "Neutral": 0.3493,
+        "Positive": 0.9261
+      }
+    }
+  },
+  "learning_curve": {
+    "metric": "macro_f1",
+    "train_size": [
+      12580,
+      25160,
+      62901,
+      125802,
+      188703,
+      251605
+    ],
+    "train_mean": [
+      1.0,
+      0.9951,
+      0.9151,
+      0.8176,
+      0.7778,
+      0.7577
+    ],
+    "train_std": [
+      0.0001,
+      0.0006,
+      0.0014,
+      0.0008,
+      0.001,
+      0.0
+    ],
+    "validation_mean": [
+      0.598,
+      0.6134,
+      0.6424,
+      0.6611,
+      0.6696,
+      0.6756
+    ],
+    "validation_std": [
+      0.0019,
+      0.0027,
+      0.0021,
+      0.0013,
+      0.0011,
+      0.0
+    ]
+  },
+  "top_features": {
+    "Negative": [
+      {
+        "term": "not recommend",
+        "weight": 11.1593
+      },
+      {
+        "term": "worst",
+        "weight": 10.7408
+      },
+      {
+        "term": "not worth",
+        "weight": 9.0693
+      },
+      {
+        "term": "terrible",
+        "weight": 8.8749
+      },
+      {
+        "term": "disappointed",
+        "weight": 8.8302
+      },
+      {
+        "term": "disappointing",
+        "weight": 8.5309
+      },
+      {
+        "term": "awful",
+        "weight": 8.3949
+      },
+      {
+        "term": "disappointment",
+        "weight": 7.9936
+      },
+      {
+        "term": "not good",
+        "weight": 7.4273
+      },
+      {
+        "term": "threw",
+        "weight": 7.4156
+      },
+      {
+        "term": "not happy",
+        "weight": 7.3951
+      },
+      {
+        "term": "yuck",
+        "weight": 7.3356
+      },
+      {
+        "term": "horrible",
+        "weight": 7.3115
+      },
+      {
+        "term": "tasteless",
+        "weight": 7.0742
+      },
+      {
+        "term": "never buy",
+        "weight": 6.9979
+      }
+    ],
+    "Neutral": [
+      {
+        "term": "okay",
+        "weight": 7.724
+      },
+      {
+        "term": "ok",
+        "weight": 7.5585
+      },
+      {
+        "term": "don wrong",
+        "weight": 7.1974
+      },
+      {
+        "term": "not best",
+        "weight": 6.3486
+      },
+      {
+        "term": "not favorite",
+        "weight": 6.2025
+      },
+      {
+        "term": "not terrible",
+        "weight": 5.8665
+      },
+      {
+        "term": "stars",
+        "weight": 5.4489
+      },
+      {
+        "term": "not worst",
+        "weight": 5.2956
+      },
+      {
+        "term": "not great",
+        "weight": 5.2893
+      },
+      {
+        "term": "not",
+        "weight": 5.2438
+      },
+      {
+        "term": "not bad",
+        "weight": 5.1962
+      },
+      {
+        "term": "unfortunately",
+        "weight": 5.1728
+      },
+      {
+        "term": "wasn impressed",
+        "weight": 5.1495
+      },
+      {
+        "term": "lacks",
+        "weight": 5.0601
+      },
+      {
+        "term": "average",
+        "weight": 4.7817
+      }
+    ],
+    "Positive": [
+      {
+        "term": "great",
+        "weight": 11.0122
+      },
+      {
+        "term": "best",
+        "weight": 10.387
+      },
+      {
+        "term": "delicious",
+        "weight": 10.3451
+      },
+      {
+        "term": "not disappointed",
+        "weight": 10.1145
+      },
+      {
+        "term": "perfect",
+        "weight": 9.2473
+      },
+      {
+        "term": "excellent",
+        "weight": 8.4907
+      },
+      {
+        "term": "loves",
+        "weight": 7.9084
+      },
+      {
+        "term": "won disappointed",
+        "weight": 7.593
+      },
+      {
+        "term": "wonderful",
+        "weight": 7.4738
+      },
+      {
+        "term": "love",
+        "weight": 7.3446
+      },
+      {
+        "term": "just right",
+        "weight": 7.253
+      },
+      {
+        "term": "happy",
+        "weight": 7.0794
+      },
+      {
+        "term": "hooked",
+        "weight": 7.0684
+      },
+      {
+        "term": "pleased",
+        "weight": 7.0083
+      },
+      {
+        "term": "amazing",
+        "weight": 6.8379
+      }
+    ]
+  },
+  "error_examples": [
+    {
+      "text": "The delivery time was great,and the Paprika itself was very good. I ordered it for my wife, and she really likes it.",
+      "actual": "Neutral",
+      "predicted": "Positive",
+      "confidence": 0.9694
+    },
+    {
+      "text": "Interesting product. Overly hyped, high priced red raisins! This brand is comparable to others. I doubt that they're grown in the Himalayas. Goji is also grown in California. I didn't think that this food is especially \"super\".",
+      "actual": "Neutral",
+      "predicted": "Positive",
+      "confidence": 0.4665
+    },
+    {
+      "text": "This particular flavor of Vita Coco is too sweet for being useful as a thirst quencher. The mango and peach completely overpower the coconut water. I think the mango even overpowers the peach, but I cannot be certain as the flavor is very strong and sweet. It is not unpleasant, but not what I was expecting.",
+      "actual": "Neutral",
+      "predicted": "Negative",
+      "confidence": 0.5271
+    },
+    {
+      "text": "the cranberry maple flakes are good but wanted just maple...wasn't clear what I was getting...sorry...when I buy something on line I want it to be clear and easy and it wasn't because 2 bottles were showing...then I thought well maybe its two bottles..so I clicked..won't do that again..I am sorry ...",
+      "actual": "Neutral",
+      "predicted": "Negative",
+      "confidence": 0.628
+    },
+    {
+      "text": "I don't know what it is about Newman and his recipes, but I tend to like them. Perhaps we just have similar tastes. This has a firm dark flavor and strong clean \"just coffee\" aroma without the bitter aftertaste that many \"bold\" or \"dark\" coffees have.",
+      "actual": "Positive",
+      "predicted": "Negative",
+      "confidence": 0.3632
+    },
+    {
+      "text": "If you are going to buy this to eat for enjoyment you sir are outta luck! These jelly beans are nasty and only good for some pranks on friends! Includes every FLAVOR for the most variety of nastiness (For the most part they are nasty). I love them for pranks!",
+      "actual": "Positive",
+      "predicted": "Negative",
+      "confidence": 0.5891
+    },
+    {
+      "text": "This keeps happening. I get multiple boxes of these delicious K-cup teas but Amazon sends out product that will expire in less than six months! I'm not pleased.",
+      "actual": "Negative",
+      "predicted": "Positive",
+      "confidence": 0.9109
+    },
+    {
+      "text": "$52 for 6 cans. What made this jump to such an overpriced item? Love the stuff but won't be paying almost $9.00 a can.",
+      "actual": "Negative",
+      "predicted": "Positive",
+      "confidence": 0.5187
+    },
+    {
+      "text": "Thought I was receiving a boxed case of splenda packets. Instead I received a plastic bag of the 1000 packets. I guess if I was running a deli or restaurant wouldn't care. Item is bulk splenda & not boxed case that you would find at Costco or BJ's. But, has worked out just not what I was expecting.",
+      "actual": "Positive",
+      "predicted": "Neutral",
+      "confidence": 0.5663
+    },
+    {
+      "text": "I liked them, i liked the taste alot, the inside was a bit to mushy though, not enough of a meaty feeling to it.",
+      "actual": "Positive",
+      "predicted": "Neutral",
+      "confidence": 0.5911
+    },
+    {
+      "text": "Love malted flavor, do not like the Kashi GOLEAN bar. Not tasty and takes forever to chew one bite. Hard, hard, hard.",
+      "actual": "Negative",
+      "predicted": "Neutral",
+      "confidence": 0.4345
+    },
+    {
+      "text": "Not bad but a little too sweet tasting for me even with Xylitol as sweetener. Would not purchase again but thought I'd try & take a chance as we have Diabetics in our family.",
+      "actual": "Negative",
+      "predicted": "Neutral",
+      "confidence": 0.6192
+    }
+  ],
+  "model_file_bytes": 1039386
+}

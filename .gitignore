@@ -1,0 +1,19 @@
+# data (download from Kaggle, never commit)
+*.csv
+!frontend/public/sample_reviews.csv
+data/
+
+# python
+__pycache__/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# node
+node_modules/
+dist/
+*.tsbuildinfo
+.vercel
+
+.env
+.DS_Store

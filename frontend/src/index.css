@@ -1,0 +1,79 @@
+@import "@fontsource-variable/literata";
+@import "@fontsource-variable/literata/wght-italic.css";
+@import "@fontsource-variable/figtree";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #1f2a24;
+  background: #f3f5f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  font-family: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+textarea,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #1f2a24;
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Large surfaces: white sheet with a hairline edge. */
+  .sheet {
+    @apply rounded-2xl border border-rule bg-surface;
+  }
+  .h-page {
+    @apply font-serif text-[2rem] font-semibold leading-[1.15] tracking-[-0.01em] text-ink sm:text-[2.5rem];
+  }
+  .h-section {
+    @apply font-serif text-xl font-semibold leading-snug text-ink;
+  }
+  .lede {
+    @apply max-w-[62ch] text-[0.95rem] leading-7 text-sub;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-[#33443a];
+  }
+  .btn-quiet {
+    @apply btn border border-rule bg-surface text-ink hover:border-sub;
+  }
+  .field {
+    @apply w-full rounded-lg border border-rule bg-surface px-3 py-2 text-sm text-ink;
+  }
+}
+
+/* Marker-pen highlight used for word attributions. */
+.marker {
+  border-radius: 0.2em;
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
