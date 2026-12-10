@@ -2,7 +2,7 @@
 
 Classify food reviews as **Negative**, **Neutral** or **Positive**, see **which words drove each prediction**, and score a **whole CSV** of reviews at once. The model runs entirely in the browser, so there is no server to host and no text ever leaves the page.
 
-**Live demo:** https://YOUR-APP.vercel.app &nbsp;·&nbsp; **Stack:** Python, scikit-learn, TypeScript, React, Vite, Tailwind CSS, Recharts, Vitest, Vercel
+**Live demo:** https://amazon-review-sentiment-beige.vercel.app &nbsp;·&nbsp; **Stack:** Python, scikit-learn, TypeScript, React, Vite, Tailwind CSS, Recharts, Vitest, Vercel
 
 ![Try it page: words highlighted as you type](docs/try-it.png)
 ![How it performs: training report](docs/report.png)
@@ -172,7 +172,7 @@ This started as a team project for an NLP course at BINUS University. This repos
 ## Author
 
 **Muhammad Aghas Aswangga Nazira Kumala**, Computer Science (Intelligent Systems), BINUS University
-[LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN) · [GitHub](https://github.com/aghasaswangga23)
+[GitHub](https://github.com/aghasaswangga23)
 
 ## License
 
